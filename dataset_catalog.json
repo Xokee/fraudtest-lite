@@ -1,0 +1,276 @@
+{
+ "schema": "fraudtest-bundle-v1",
+ "generated_at": "2026-12-31T01:38:19",
+ "root": "/Users/zokeechen/fraudtest_lite_portable/fraudtest",
+ "sources": {
+  "midv": {
+   "raw_root": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/midv500_data/midv500",
+   "prepared": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/midv500_data/prepared_v1",
+   "dev": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/midv500_data/ts_dev",
+   "test": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/midv500_data/ts_test"
+  },
+  "fraudkit": {
+   "root": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/fraudkit"
+  }
+ },
+ "totals": {
+  "labeled_files": 566,
+  "model_cases_excluding_id_back": 557,
+  "midv_cases": 260,
+  "fraudkit_cases": 306,
+  "masks": 114,
+  "pdf": 106,
+  "images": 460,
+  "dev_files": 309,
+  "test_files": 257,
+  "fraudkit_id_back_files": 9
+ },
+ "midv": {
+  "prepared_cases": 260,
+  "dev_cases": 156,
+  "test_cases": 104,
+  "document_classes": 50,
+  "conditions": {
+   "TA": 26,
+   "TS": 26,
+   "PS": 26,
+   "HA": 26,
+   "KS": 26,
+   "KA": 26,
+   "PA": 26,
+   "CA": 26,
+   "CS": 26,
+   "HS": 26
+  },
+  "variants": {
+   "original": 40,
+   "lowlight": 40,
+   "watermark": 20,
+   "recompress": 40,
+   "screenshot": 40,
+   "blur": 40,
+   "mosaic": 20,
+   "occlusion": 20
+  },
+  "labels": {
+   "unmodified": 40,
+   "quality_degraded": 160,
+   "visible_anomaly": 60
+  },
+  "categories": {
+   "passport": 78,
+   "id": 78,
+   "licence": 65,
+   "other": 39
+  },
+  "raw": {
+   "classes": 50,
+   "tif": 0,
+   "json": 0,
+   "videos": 0,
+   "zips": 0
+  }
+ },
+ "fraudkit": {
+  "all_files": 306,
+  "dev_files": 153,
+  "test_files": 153,
+  "datasets": {
+   "poa": 144,
+   "idpro": 30,
+   "idrules": 63,
+   "matrix": 69
+  },
+  "docs": {
+   "electricity": 24,
+   "broadband": 12,
+   "tax": 22,
+   "mobile": 12,
+   "card": 12,
+   "tenancy": 12,
+   "gas": 12,
+   "bank": 24,
+   "employer": 12,
+   "water": 12,
+   "management": 12,
+   "insurance": 12,
+   "pro_license": 10,
+   "pro_passport": 10,
+   "pro_id": 10,
+   "passport": 12,
+   "id": 25,
+   "id_back": 9,
+   "license": 32,
+   "bill": 8,
+   "float": 4,
+   "copymove": 4,
+   "exif": 4
+  },
+  "forgery": {
+   "None": 125,
+   "local_edit": 59,
+   "full_generated": 60,
+   "photo_swap": 12,
+   "signature_swap": 6,
+   "consistent": 6,
+   "expiry_extend": 6,
+   "viz_only": 6,
+   "pdf_edit": 5,
+   "pdf_overlay": 6,
+   "recapture_sim": 6,
+   "floating": 2,
+   "copy_move": 2,
+   "exif_editor": 2,
+   "mrz_checkdigit": 3
+  },
+  "labels": {
+   "genuine": 125,
+   "forged": 181
+  },
+  "formats": {
+   "pdf": 106,
+   "image": 200
+  },
+  "test_groups": {
+   "poa": [
+    "CN_card_00",
+    "CN_mobile_00",
+    "CN_tenancy_00",
+    "HK_insurance_00",
+    "HK_management_00",
+    "HK_water_00",
+    "MY_card_00",
+    "MY_mobile_00",
+    "MY_tenancy_00",
+    "SG_broadband_00",
+    "SG_electricity_00",
+    "SG_tax_00",
+    "TW_bank_00",
+    "TW_employer_00",
+    "TW_gas_00"
+   ],
+   "idpro": [
+    "id_00",
+    "id_05",
+    "license_03",
+    "license_05",
+    "passport_00",
+    "passport_02"
+   ],
+   "idrules": [
+    "id_viz_only_00",
+    "license_consistent_00",
+    "license_expiry_extend_00",
+    "license_photo_swap_00",
+    "passport_mrz_checkdigit_00"
+   ],
+   "matrix": [
+    "CN_P2",
+    "CN_P5",
+    "CN_P6",
+    "HK_P1",
+    "HK_P3",
+    "HK_P4",
+    "HK_P5",
+    "I2_1",
+    "I2_3",
+    "I3_0",
+    "I3_2",
+    "I3_3",
+    "I4_2",
+    "I4_3",
+    "I6_2",
+    "I6_3",
+    "I7_2",
+    "I8_2",
+    "I9_0",
+    "MY_P1",
+    "MY_P3",
+    "MY_P4",
+    "MY_P5",
+    "MY_P9",
+    "SG_P1",
+    "SG_P6",
+    "SG_P8",
+    "TW_P1",
+    "TW_P4",
+    "TW_P6",
+    "TW_P8",
+    "copymove_2",
+    "copymove_4",
+    "copymove_5",
+    "exif_0",
+    "exif_1",
+    "exif_4",
+    "exif_5",
+    "float_1",
+    "float_4",
+    "float_5",
+    "float_6"
+   ]
+  }
+ },
+ "all": {
+  "dev_files": 309,
+  "test_files": 257,
+  "dev_model_cases": 303,
+  "test_model_cases": 254
+ },
+ "files": {
+  "midv_prepared": "manifests/midv_prepared.jsonl",
+  "midv_dev": "manifests/midv_dev.jsonl",
+  "midv_test": "manifests/midv_test.jsonl",
+  "fraudkit_all": "manifests/fraudkit_all.jsonl",
+  "fraudkit_dev": "manifests/fraudkit_dev.jsonl",
+  "fraudkit_test": "manifests/fraudkit_test.jsonl",
+  "all_dev": "manifests/all_dev.jsonl",
+  "all_test": "manifests/all_test.jsonl",
+  "labels_master": "labels_master.csv",
+  "preview": "preview.html",
+  "fraudkit_dev_manifest": "fraudkit_dev/manifest.jsonl",
+  "fraudkit_test_manifest": "fraudkit_test/manifest.jsonl",
+  "fraudkit_split": "splits/fraudkit_split.json",
+  "count_report": "splits/count_report.json"
+ },
+ "raw_counts": {
+  "midv500": {
+   "tif": 0,
+   "json": 0,
+   "videos": 0,
+   "zips": 0
+  },
+  "midv2019_partial_images": 0
+ },
+ "archive_not_in_bundle": {
+  "old_midv_prepared": "/Users/zokeechen/prepared",
+  "trial": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/midv500_data/trial",
+  "midv2019_partial": "/Users/zokeechen/fraudtest_lite_portable/fraudtest/midv500_data/midv2019",
+  "address_proof_sample_kit": "/Users/zokeechen/Downloads/address_proof_sample_kit",
+  "address_proof_sample_kit_v2": "/Users/zokeechen/Downloads/address_proof_sample_kit_v2",
+  "poa_sample_kit": "/Users/zokeechen/Downloads/files/poa_sample_kit"
+ },
+ "baseline_results": {
+  "model": "qwen3.5:4b, Ollama, --think false",
+  "midv_prompt": "prompt_midv.txt",
+  "midv_test": {
+   "cases": 260,
+   "valid": 260,
+   "errors": 0,
+   "good": "153/200",
+   "bad": "43/60",
+   "good_genuine": "11/40",
+   "note": "ts_test 已跑一次，不再回头调；这是 v1 基线"
+  },
+  "midv_dev_smoke_50": {
+   "4b_prompt_v1": "7 errors, good 37/41, bad 6/9",
+   "9.7b_prompt_v1": "8 errors, good 36/41, bad 6/9",
+   "4b_prompt_v2": "8 errors, good 33/41, bad 9/9"
+  }
+ },
+ "usage": {
+  "development": "MIDV ts_dev + fraudkit_dev；只用 dev 调提示词/规则",
+  "final_test": "MIDV ts_test（已盲化，已跑一次）；fraudkit_test 先用 fraudkit build_testset.py 组 blind 后再跑",
+  "dont": "不要把 preview.html / labels_master.csv / key.jsonl 发给被测模型；测试集不要反复调参"
+ },
+ "preview": "preview.html"
+}

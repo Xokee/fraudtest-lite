@@ -1,0 +1,113 @@
+{
+ "schema": "fraudtest-lite-package-v1",
+ "root": "fraudtest/",
+ "parts": [
+  {
+   "part": "fraudtest_lite_part_01.zip",
+   "files": 112,
+   "zip_bytes": 17486110,
+   "sha256": "d36e48e7ca534cc37dae38ee3fe8453c68ce0fe6b6db3ee359a497d7186516a2"
+  },
+  {
+   "part": "fraudtest_lite_part_02.zip",
+   "files": 78,
+   "zip_bytes": 17809463,
+   "sha256": "f09054eb08967a16f0e5cd26deebf22dfd9c723740b0f63d8848040f645104e5"
+  },
+  {
+   "part": "fraudtest_lite_part_03.zip",
+   "files": 85,
+   "zip_bytes": 17192083,
+   "sha256": "ea189bea6c847c30fffa22b10dde94dfa94d4788700b815acbf12732846c3acf"
+  },
+  {
+   "part": "fraudtest_lite_part_04.zip",
+   "files": 98,
+   "zip_bytes": 18006345,
+   "sha256": "647c5840fd389a4f46b35b99b789c2cf2a775f2dd1901217b8d2e4a9b95c94c4"
+  },
+  {
+   "part": "fraudtest_lite_part_05.zip",
+   "files": 104,
+   "zip_bytes": 17445868,
+   "sha256": "2b9de3b9d17e0b4517638d860225ae844112a69ccc36771c3ff68f7a8e6b00c3"
+  },
+  {
+   "part": "fraudtest_lite_part_06.zip",
+   "files": 3,
+   "zip_bytes": 14563875,
+   "sha256": "29316d182ce3d885ee3435ba68aa79ffdb18c5309f1b5d5a135a5e60bae18771"
+  },
+  {
+   "part": "fraudtest_lite_part_07.zip",
+   "files": 60,
+   "zip_bytes": 18324686,
+   "sha256": "bd4a3ddae21caeccd6643d33a7dd0ba433656660192b1fe50755e31d86678ff1"
+  },
+  {
+   "part": "fraudtest_lite_part_08.zip",
+   "files": 163,
+   "zip_bytes": 12708669,
+   "sha256": "fb5abd0ea0c9572f4337ed9a5c1de129461d566f503edb40154e7a447d0f5c3e"
+  },
+  {
+   "part": "fraudtest_lite_part_09.zip",
+   "files": 62,
+   "zip_bytes": 12652027,
+   "sha256": "38bbbeeb95a4fcbde80f16c9251f314ebab66a126594c2dbce6c25e20d210af1"
+  },
+  {
+   "part": "fraudtest_lite_part_10.zip",
+   "files": 73,
+   "zip_bytes": 14799976,
+   "sha256": "e233f816f22233c64f6ceb06efc8058678b6b1575510a118fc88cfffd8f6f0b9"
+  },
+  {
+   "part": "fraudtest_lite_part_11.zip",
+   "files": 100,
+   "zip_bytes": 18589629,
+   "sha256": "98029e380b1b2ae9a0dd3291763839e21a4116d08233364445036ffe36913426"
+  },
+  {
+   "part": "fraudtest_lite_part_12.zip",
+   "files": 62,
+   "zip_bytes": 18699642,
+   "sha256": "b7b5b7c6fdb626512a2541a23de542749827f8939bf3b25f37a725557e29aabb"
+  },
+  {
+   "part": "fraudtest_lite_part_13.zip",
+   "files": 136,
+   "zip_bytes": 18409704,
+   "sha256": "23612865576f592918eba68a05646ddbc1b2983ab3a8febd50ddbb56a2d37602"
+  },
+  {
+   "part": "fraudtest_lite_part_14.zip",
+   "files": 76,
+   "zip_bytes": 18577982,
+   "sha256": "43ba036ce18a4f77196828446f0794039b6752e125b785027d7e5593d9779827"
+  },
+  {
+   "part": "fraudtest_lite_part_15.zip",
+   "files": 82,
+   "zip_bytes": 18670075,
+   "sha256": "14d3e899e19363a1dea22dd2824ccc89460f0a2e2062e7e88b17c08741734ce7"
+  },
+  {
+   "part": "fraudtest_lite_part_16.zip",
+   "files": 97,
+   "zip_bytes": 18666995,
+   "sha256": "fd58a2d21ffdfa74f2a7b146348b50ec7c109dc11655eda2af5da21dbecf053c"
+  },
+  {
+   "part": "fraudtest_lite_part_17.zip",
+   "files": 135,
+   "zip_bytes": 5758126,
+   "sha256": "68f04c64a7207eaaaab864a195e9e59be7bb4b9bdea0075fdb0b16968a055e8c"
+  }
+ ],
+ "total_files": 1526,
+ "total_zip_bytes": 278361255,
+ "part_count": 17,
+ "largest_zip_bytes": 18699642,
+ "note": "解压全部 part 到同一上层目录；不是独立 test，是 full 子集"
+}

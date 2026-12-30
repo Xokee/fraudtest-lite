@@ -1,0 +1,110 @@
+{
+ "midv_prepared": 650,
+ "midv_dev": 390,
+ "midv_test": 260,
+ "fraudkit_all": 729,
+ "fraudkit_dev": 495,
+ "fraudkit_test": 234,
+ "all_dev": 885,
+ "all_test": 494,
+ "all_cases": 1379,
+ "fraudkit_cases_excluding_id_back": 720,
+ "fraudkit_id_back_files": 9,
+ "midv_categories": {
+  "id": 247,
+  "licence": 156,
+  "passport": 208,
+  "other": 39
+ },
+ "midv_conditions": {
+  "CA": 65,
+  "CS": 65,
+  "HA": 65,
+  "HS": 65,
+  "KA": 65,
+  "KS": 65,
+  "PS": 65,
+  "PA": 65,
+  "TA": 65,
+  "TS": 65
+ },
+ "midv_labels": {
+  "unmodified": 100,
+  "quality_degraded": 400,
+  "visible_anomaly": 150
+ },
+ "fraudkit_datasets": {
+  "poa": 360,
+  "idpro": 90,
+  "idrules": 81,
+  "matrix": 198
+ },
+ "fraudkit_docs": {
+  "electricity": 60,
+  "water": 30,
+  "gas": 30,
+  "mobile": 30,
+  "broadband": 30,
+  "management": 30,
+  "bank": 60,
+  "card": 30,
+  "tax": 60,
+  "insurance": 30,
+  "employer": 30,
+  "tenancy": 30,
+  "pro_passport": 30,
+  "pro_id": 30,
+  "pro_license": 30,
+  "passport": 30,
+  "id": 38,
+  "id_back": 9,
+  "license": 44,
+  "bill": 20,
+  "float": 16,
+  "copymove": 16,
+  "exif": 16
+ },
+ "fraudkit_forgery": {
+  "None": 288,
+  "local_edit": 150,
+  "full_generated": 153,
+  "photo_swap": 27,
+  "signature_swap": 18,
+  "viz_only": 9,
+  "mrz_checkdigit": 3,
+  "expiry_extend": 9,
+  "consistent": 6,
+  "pdf_edit": 15,
+  "pdf_overlay": 15,
+  "recapture_sim": 12,
+  "floating": 8,
+  "copy_move": 8,
+  "exif_editor": 8
+ },
+ "fraudkit_labels": {
+  "genuine": 288,
+  "forged": 441
+ },
+ "fraudkit_format": {
+  "pdf": 270,
+  "image": 459
+ },
+ "all_splits": {
+  "dev": 885,
+  "test": 494
+ },
+ "all_dev_files": 885,
+ "all_test_files": 494,
+ "all_dev_cases": 879,
+ "all_test_cases": 491,
+ "all_dev_blind_files": 891,
+ "all_test_blind_files": 497,
+ "fraudkit_dev_cases": 489,
+ "fraudkit_test_cases": 231,
+ "fraudkit_dev_blind_files": 501,
+ "fraudkit_test_blind_files": 237,
+ "fraudkit_test_id_back": 3,
+ "fraudkit_dev_id_back": 6,
+ "midv_dev_files": 390,
+ "midv_test_files": 260
+}
