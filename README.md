@@ -23,6 +23,20 @@ The release includes `prepared_lite` / `ts_lite_*` / fraudkit source / `fk_*_bli
 
 See [README_PACKAGE.md](README_PACKAGE.md) and [AGENT_README.md](AGENT_README.md). For a model run use `--think false`; never send labels to the model; test once. Use only local/intranet models.
 
+## Local review (clone + fetch release)
+
+The git repo holds docs, labels, manifests, and methods; the image/PDF data is in the public Release. To review after cloning:
+
+```bash
+git clone https://github.com/Xokee/fraudtest-lite.git
+cd fraudtest-lite
+./scripts/review.sh --preview
+```
+
+`review.sh` downloads all release parts, verifies SHA256 against `PACKAGE_INDEX.json`, unzips into `.data/root/fraudtest/`, runs `tools/review.py` (writes `.data/REVIEW_REPORT.md`), and optionally opens `preview.html`. Needs `curl`, `unzip`, `python3`. The package README explains the data.
+
+See [`REVIEW_NOTES.md`](REVIEW_NOTES.md) for the 2026-12-31 report validation and [`RESULTS_PROVENANCE.md`](RESULTS_PROVENANCE.md) for the known model/prompt behind the recorded MIDV results.
+
 ## Coverage
 
 See [COVERAGE.md](COVERAGE.md). Same gaps as full: AI local/full 0, real print/recapture 0, real face swap 0, R02/F04/I02/multi-page 0, PDF forgeries 165/270, L9 per-group 30 and holdout attack 100 not met.

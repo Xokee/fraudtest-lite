@@ -4,7 +4,7 @@
 
 Source: Smart Engines / MIDV-500 research dataset. The original dataset terms and citation requirements apply to the MIDV-500 images and annotations. This repository redistributes a curated, labelled subset (650 images) for research and evaluation, not as a replacement for the original dataset. Check the official MIDV-500 distribution for the authoritative license and citation.
 
-Original project: https://github.com/fedotoff/midv500 and the Smart Engines MIDV-500 dataset page.
+Paper: https://arxiv.org/abs/1807.05786 . The earlier `fedotoff/midv500` link no longer resolves; use the original Smart Engines / MIDV-500 distribution and its terms. No per-image attribution metadata is included here; add it if the original terms require it.
 
 ## fraudkit (synthetic)
 
