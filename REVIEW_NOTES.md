@@ -20,11 +20,11 @@ The report matches the data almost everywhere. Verified by `tools/review.py` and
 1. **Other classes**: the report says "other 3 (47, 48, 49)". Actual `other` are `08_chn_homereturn`, `47_usa_bordercrossing`, `49_usa_ssn82`; `48_usa_passportcard` is `passport`. Category totals 19 id / 16 passport / 12 licence / 3 other are correct.
 2. **Fraudkit dev/test 495/234** are file counts; model cases are 489/231 (9 id_back are paired attachments).
 3. **F02 70 and C01 26** are criteria-dependent: raw `pdf_edit` + `poa local_edit` PDF is 75 (70 if scan PDFs excluded); raw `field=total` is 36 (26 if the 10 genuine blank rows excluded). The report's numbers are reproducible under its stated narrower rules.
-4. **`run_dual.py` / `midv_fullview.py`** do not exist in this repo; they are report recommendations, not current features.
+4. **`run_dual.py` / `midv_fullview.py`** were absent when the report was written. They (plus `eval_dual.py`, `prompt_midv_dual.txt`, and `make_holdout.py`) have now been added under `methods/midv/`; the new fullview/holdout data and dual model results have **not** been generated yet.
 5. **Masks**: the catalog's 280 = 268 generated/linked masks (150 MIDV + 118 fraudkit) + **12 AI-task masks** under `fraudkit/data/matrix/ai_tasks` (duplicated under `methods/`), which are future AI tasks, not generated samples. `all_cases` links 268; the 12 AI-task masks are the unlinked remainder. The report's 280 is the file count, not a count of generated labelled masks. Lite: 114 generated masks; 12 AI-task masks extra.
 6. **`DATA_LICENSES.md`**: the old `fedotoff/midv500` link no longer resolves; replaced with the paper/Smart Engines attribution note and a warning to verify original terms.
 7. **Results files** lacked model/prompt provenance; see `RESULTS_PROVENANCE.md`.
 
 ## Not yet implemented
 
-`run_dual.py`, `midv_fullview.py`, new raw-frame held-out set, real print/recapture, AI repaint/whole generation, R02/F04/I02, multi-page bills, and extra rule checks are still recommendations. The repo does not claim them as done.
+`run_dual.py`, `midv_fullview.py`, and `make_holdout.py` are now in the repo, but the **new data and dual model runs are not**. Real print/recapture, AI repaint/whole generation, R02/F04/I02, multi-page bills, and extra rule checks remain recommendations. The repo does not claim them as done.

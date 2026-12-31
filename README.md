@@ -37,6 +37,28 @@ cd fraudtest-lite
 
 See [`REVIEW_NOTES.md`](REVIEW_NOTES.md) for the 2026-12-31 report validation and [`RESULTS_PROVENANCE.md`](RESULTS_PROVENANCE.md) for the known model/prompt behind the recorded MIDV results.
 
+## Improvement tools (added 2026-12-31)
+
+These are **tools**, not newly generated samples. The fullview/holdout data has not been added to a Release yet.
+
+- `methods/midv/run_dual.py` + `prompt_midv_dual.txt` + `eval_dual.py`: run quality and tamper as separate judgments (pass/retake and clear/suspected/confirmed), so `retake` cannot hide tampering. Writes `results_dual.csv` + metadata; **not run yet** (Ollama was stopped).
+- `methods/midv/midv_fullview.py`: apply mosaic/occlusion/watermark to the **full** view using the raw annotation quad; output manifest + masks + preview. Removes the "full=normal" shortcut. Requires the raw MIDV-500 (not in this repo).
+- `methods/midv/make_holdout.py`: build a new true-only holdout from 2 capture conditions per class **not used** by `prepared_v1`. Requires raw MIDV-500.
+- `run_local.py` now writes `results.meta.json` (model, prompt SHA, think, date, testset, rows).
+- `tools/review.py --metadata-only` + `.github/workflows/validate.yml`: CI validates labels/manifests on every push without downloading the ~654MB release.
+
+Commands (from `methods/midv`):
+
+```bash
+python run_dual.py ../../midv500_data/ts_dev --model qwen3.5:4b --think false
+python eval_dual.py ../../midv500_data/ts_dev
+
+python midv_fullview.py --prepared ../../midv500_data/prepared_v1 --raw-root ~/midv500_data --out ../../fullview_dev --split dev
+python make_holdout.py --prepared ../../midv500_data/prepared_v1 --raw-root ~/midv500_data --out ../../holdout_true
+```
+
+The new fullview/holdout outputs must be generated before use; they are not part of the current v1.0 release. The report's remaining gaps (AI local/whole, real print/recapture, real face swap, R02/F04/I02, multi-page, extra rules) still require data generation/domain work.
+
 ## Coverage
 
 See [COVERAGE.md](COVERAGE.md). Same gaps as full: AI local/full 0, real print/recapture 0, real face swap 0, R02/F04/I02/multi-page 0, PDF forgeries 165/270, L9 per-group 30 and holdout attack 100 not met.

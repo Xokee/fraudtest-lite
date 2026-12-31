@@ -7,3 +7,7 @@
 - 局限：**是 full 的子集，不是独立 test**。full test 的 MIDV 已跑过；lite test 不是新 held-out。
 - 缺口：与 full 相同：PDF 165/270、AI 局部/整图 0、真实打印/翻拍 0、真实换脸 0、R02 0、F04 0、I02 0、多页 0、L9 每组 30 / 留出攻击 100 未达到、规则代码只 PDF 增量。
 - 完整覆盖对照：[Xokee/fraudtest/COVERAGE.md](https://github.com/Xokee/fraudtest/blob/main/COVERAGE.md)。
+
+## 7. 2026-12-31 report follow-up tools
+
+Added scripts: `run_dual.py` (quality/tamper split), `midv_fullview.py` (full-view anomalies), `make_holdout.py` (new raw-condition true holdout), plus run metadata and metadata-only CI. These are **tools**; the new fullview/holdout samples and dual model results are not generated or included in v1.0 yet.

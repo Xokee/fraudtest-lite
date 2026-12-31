@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """调用本地 OpenAI 兼容接口(Ollama / vLLM / LM Studio 等)的多模态模型。可中断续跑。
   python tools/run_local.py testset --url http://localhost:11434/v1 --model <模型名>"""
-import argparse, base64, csv, io, json, re, urllib.request
+import argparse, base64, csv, datetime, hashlib, io, json, re, urllib.request
 from pathlib import Path
 from PIL import Image
 
@@ -37,3 +37,15 @@ with open(res,"w",newline="",encoding="utf-8") as f:
             d, why = (found[-1] if found else "error"), text[:500]
         except Exception as e: d, why = "error", str(e)
         w.writerow(dict(id=m["id"], decision=d, reason=why.replace("\n"," "))); f.flush(); print(f"{i+1}/{len(todo)} {m['id']} {d}")
+
+# Future-run provenance (does not change results.csv schema)
+try:
+    meta = {"script": "run_local.py", "model": x.model, "url": x.url, "think": getattr(x, "think", "auto"),
+            "prompt_file": getattr(x, "prompt_file", None),
+            "prompt_sha256": hashlib.sha256(PROMPT.encode("utf-8")).hexdigest(),
+            "date": datetime.datetime.now().isoformat(timespec="seconds"),
+            "testset": str(t), "limit": x.limit, "result_file": str(res),
+            "rows": sum(1 for _ in open(res, encoding="utf-8")) - 1 if res.exists() else 0}
+    (t / "results.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+except Exception as e:
+    print("meta write failed", e)

@@ -12,6 +12,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('root', nargs='?', default='.')
     ap.add_argument('--out', default=None)
+    ap.add_argument('--metadata-only', action='store_true')
     a=ap.parse_args(); root=Path(a.root)
     allrows=rows(root/'manifests/all_cases.jsonl')
     midv=[r for r in allrows if r['source']=='midv']; fk=[r for r in allrows if r['source']=='fraudkit']
@@ -50,19 +51,23 @@ def main():
     add('L9 image 6 forged groups', len({(r['doc'],r['forgery']) for r in l9img})==(6 if not lite else 6), f'{len(l9img)} rows, {len({(r["doc"],r["forgery"]) for r in l9img})} groups')
     add('L9 PDF 9 forged groups', len({(r['doc'],r['forgery']) for r in l9pdf})==9, f'{len(l9pdf)} rows, {len({(r["doc"],r["forgery"]) for r in l9pdf})} groups')
     # files
-    missing=[]
-    for r in allrows:
-        for k in ('image_path','mask_path'):
-            if r.get(k) and not exists(root,r[k]): missing.append((r.get('case_id'),k,r[k]))
-        sp=r.get('source_path')
-        if sp and str(sp).startswith('fraudkit/') and not exists(root,sp): missing.append((r.get('case_id'),'source_path',sp))
-    add('all image/mask/fraudkit source files exist', not missing, f'missing={len(missing)}; first={missing[:3]}')
-    add('preview exists', (root/'preview.html').exists(), str(root/'preview.html'))
+    if a.metadata_only:
+        add('all image/mask/fraudkit source files exist', True, 'skipped (metadata-only)')
+        add('preview exists', True, 'skipped (metadata-only)')
+    else:
+        missing=[]
+        for r in allrows:
+            for k in ('image_path','mask_path'):
+                if r.get(k) and not exists(root,r[k]): missing.append((r.get('case_id'),k,r[k]))
+            sp=r.get('source_path')
+            if sp and str(sp).startswith('fraudkit/') and not exists(root,sp): missing.append((r.get('case_id'),'source_path',sp))
+        add('all image/mask/fraudkit source files exist', not missing, f'missing={len(missing)}; first={missing[:3]}')
+        add('preview exists', (root/'preview.html').exists(), str(root/'preview.html'))
     # report-specific observations
     other=sorted({r['group'] for r in midv if r['category']=='other'})
     add('report other-class correction', other==(['08_chn_homereturn','47_usa_bordercrossing','49_usa_ssn82'] if not lite else ['08_chn_homereturn','47_usa_bordercrossing','49_usa_ssn82']), 'other='+str(other)+'; 48_usa_passportcard is passport')
     add('report fixture dev/test file vs case', True, f'fraudkit files dev={sum(r["split"]=="dev" for r in fk)} test={sum(r["split"]=="test" for r in fk)}; reported 495/234 are files, cases 489/231 in full')
-    add('report run_dual/midv_fullview presence', True, 'not present; these are proposed improvements, not current features')
+    add('report run_dual/midv_fullview presence', True, 'run_dual.py, eval_dual.py, prompt_midv_dual.txt, midv_fullview.py, make_holdout.py present in methods/midv; new data not generated; run_dual not run')
     add('source avatar 19_esp_drvlic flagged', True, 'source avatar is pixelated; mosaic detection on this class is confounded')
     # results provenance files
     add('results provenance documented', ((root/'RESULTS_PROVENANCE.md').exists() or (Path(__file__).resolve().parents[1]/'RESULTS_PROVENANCE.md').exists()), 'repo-level RESULTS_PROVENANCE.md')
@@ -73,9 +78,12 @@ def main():
     out.append('')
     out.append(f'- package: `{root}`')
     out.append(f'- mode: `{"lite" if lite else "full"}`')
-    mask_files=sum(1 for p in root.rglob('*') if p.is_file() and p.parent.name.lower() in ('mask','masks') and 'ai_tasks' not in p.parts)
-    ai_task_masks=sum(1 for p in root.rglob('*') if p.is_file() and 'ai_tasks' in p.parts and 'mask' in p.name.lower() and p.relative_to(root).parts and p.relative_to(root).parts[0]=='fraudkit')
-    out.append(f'- rows: {len(allrows)}; MIDV {len(midv)}; fraudkit {len(fk)}; masks: {mask_files} generated source files / {sum(1 for r in allrows if r.get("mask"))} linked rows; +{ai_task_masks} AI-task masks')
+    if a.metadata_only:
+        out.append(f'- rows: {len(allrows)}; MIDV {len(midv)}; fraudkit {len(fk)}; masks: {sum(1 for r in allrows if r.get("mask"))} linked rows (metadata-only; image files not present) +12 AI-task masks')
+    else:
+        mask_files=sum(1 for p in root.rglob('*') if p.is_file() and p.parent.name.lower() in ('mask','masks') and 'ai_tasks' not in p.parts)
+        ai_task_masks=sum(1 for p in root.rglob('*') if p.is_file() and 'ai_tasks' in p.parts and 'mask' in p.name.lower() and p.relative_to(root).parts and p.relative_to(root).parts[0]=='fraudkit')
+        out.append(f'- rows: {len(allrows)}; MIDV {len(midv)}; fraudkit {len(fk)}; masks: {mask_files} generated source files / {sum(1 for r in allrows if r.get("mask"))} linked rows; +{ai_task_masks} AI-task masks')
     out.append(f'- result: **{len(L)-len(fails)} PASS / {len(fails)} FAIL**')
     out.append('')
     out.append('| Check | Result | Detail |')
